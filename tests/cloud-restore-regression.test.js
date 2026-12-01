@@ -10,7 +10,9 @@ const server = await readFile(new URL('../server.js', import.meta.url), 'utf8');
 
 test('cloud session restore has bounded stages and backup is non-blocking', () => {
   assert.match(app, /restoreWithTimeout\(\(\) => CloudSync\.validateSession\(\), 20000/);
-  assert.match(app, /restoreWithTimeout\(\(\) => CloudSync\.bootstrap\(\), 60000/);
+  assert.match(app, /CloudSync\.bootstrap\(\)\.then/);
+  assert.match(app, /background_cloud_bootstrap_failed/);
+  assert.match(app, /CloudSync\.startPolling\(\)/);
   const initStart = app.indexOf('init: async function() {', app.indexOf('App.Auth = {'));
   const initEnd = app.indexOf('onLoginModeChange:', initStart);
   const initBlock = app.slice(initStart, initEnd);
@@ -27,7 +29,7 @@ test('cloud login internal errors expose a safe correlation id to the UI', () =>
 
 test('frontend and service worker cache versions are advanced together', () => {
   assert.match(index, /js\/app\.js\?v=9\.3\.22/);
-  assert.match(sw, /bakry-erp-local-v51/);
+  assert.match(sw, /bakry-erp-local-v53/);
 });
 
 
