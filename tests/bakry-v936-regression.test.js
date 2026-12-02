@@ -67,10 +67,10 @@ test('selected backup folder is stored locally and browser cache references the 
   assert.match(app, /refreshBackupDirectoryStatus/);
   assert.match(html, /js\/app\.js\?v=9\.3\.22/);
   assert.match(html, /js\/db\.js\?v=7\.2\.0/);
-  assert.match(sw, /bakry-erp-local-v61/);
-  assert.match(html, /js\/cloud-sync\.js\?v=9\.3\.35/);
-  assert.match(sw, /cloud-sync\.js\?v=9\.3\.35/);
-  assert.match(cloud, /VERSION:'1\.9\.4'/);
+  assert.match(sw, /bakry-erp-local-v63/);
+  assert.match(html, /js\/cloud-sync\.js\?v=9\.3\.37/);
+  assert.match(sw, /cloud-sync\.js\?v=9\.3\.37/);
+  assert.match(cloud, /VERSION:'1\.9\.5'/);
 });
 
 
