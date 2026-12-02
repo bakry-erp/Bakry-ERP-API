@@ -33,9 +33,9 @@ test('CloudSync requests have a finite timeout and report the failed API path', 
 });
 
 test('new frontend cache versions are referenced', () => {
-  assert.match(html, /js\/cloud-sync\.js\?v=1\.9\.4/);
+  assert.match(html, /js\/cloud-sync\.js\?v=9\.3\.35/);
   assert.match(html, /js\/app\.js\?v=9\.3\.22/);
-  assert.match(sw, /bakry-erp-local-v60/);
+  assert.match(sw, /bakry-erp-local-v61/);
 });
 
 
